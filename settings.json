@@ -1,15 +1,78 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "cleanupPeriodDays": 36500,
-  "spinnerTipsEnabled": false,
-  "autoMemoryEnabled": false,
-  "env": {
-    "ENABLE_TOOL_SEARCH": "true",
-    "CLAUDE_CODE_EFFORT_LEVEL": "max",
-    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
-    "MAX_THINKING_TOKENS": "128000"
+  "agentPushNotifEnabled": true,
+  "alwaysThinkingEnabled": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "includeCoAuthoredBy": false,
+  "cleanupPeriodDays": 36500,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bun \"$HOME/.claude/hooks/bash-guard.ts\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "bun \"$HOME/.claude/hooks/tmp-guard.ts\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Write|Edit|NotebookEdit"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.claude/hooks/superpowers-bootstrap.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "startup|resume|clear|compact"
+      }
+    ]
+  },
+  "idleCompaction": false,
+  "modelSettings": {
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "permissions": {
     "allow": [
       "Bash(git add:*)"
@@ -18,67 +81,8 @@
       "Bash(rm:*)"
     ]
   },
-  "disabledMcpjsonServers": [
-    "ide"
-  ],
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/notification-handler.sh"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/auto-format-ts.sh"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/auto-format-go.sh"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/auto-lint-fix-ts.sh"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/tsc-check.sh"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo 'CRITICAL: Follow all rules in CLAUDE.md! NEVER EVER USE ANY IN TYPESCRIPT NO MATTER WHAT - SUPER IMPORTANT! NEVER SKIP TESTS Unless explicitly asked for and confirmed by the user! CHECK SKILLS: Before responding, check if user request matches any and use the Skill tool if ANY skill is relevant!'"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/skill-activation-prompt-bash.sh"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/inject-current-directory.sh"
-          }
-        ]
-      }
-    ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0
-  },
-  "outputStyle": "Explanatory",
+  "skipDangerousModePermissionPrompt": true,
+  "spinnerTipsEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
@@ -191,5 +195,11 @@
       "Removing tech debt"
     ]
   },
-  "alwaysThinkingEnabled": true
+  "statusLine": {
+    "command": "~/.claude/statusline.sh",
+    "padding": 0,
+    "type": "command"
+  },
+  "theme": "auto",
+  "tui": "fullscreen"
 }

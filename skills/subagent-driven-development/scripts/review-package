@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Generate a review package: commit list, stat summary, and the net
+# diff with extended context, written to a file the reviewer reads in one
+# call. Using the recorded per-task BASE (not HEAD~1) keeps multi-commit
+# tasks intact.
+#
+# Usage: review-package [-C DIR] PLAN_FILE|- BASE HEAD|WORKTREE [OUTFILE]
+# WORKTREE packages BASE against the files on disk: commits, staged, unstaged
+# and untracked changes, through a temporary index. The real index, HEAD and
+# the files stay as they are.
+# Default OUTFILE: <repo-root>/.superpowers/sdd/<plan-basename>/review-<base7>..<head7>.diff
+# (named per range, so a re-review after fixes gets a distinct fresh file;
+# "-" is a review with no plan, and no-plan replaces <plan-basename>).
+# The repository is the one sdd-repo names; -C DIR runs as if started in DIR,
+# as in sdd-workspace.
+set -euo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = "-C" ]; then
+  [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
+  cd "$2"
+  shift 2
+fi
+
+if [ $# -lt 3 ] || [ $# -gt 4 ]; then
+  echo "usage: review-package [-C DIR] PLAN_FILE|- BASE HEAD|WORKTREE [OUTFILE]" >&2
+  exit 2
+fi
+
+plan=$1
+base=$2
+head=$3
+
+# Invoke via bash rather than direct exec: some extractors (Python zipfile)
+# strip Unix exec bits when unpacking marketplace packages (#2040).
+repo=$("${BASH:-bash}" "$here/sdd-repo" --with-commit)
+
+tip=$head
+name=""
+changes=("${base}..${head}")
+if [ "$head" = WORKTREE ]; then
+  tip=HEAD
+  name=worktree
+  changes=(--cached "$base")
+  GIT_INDEX_FILE=$(mktemp -u "${TMPDIR:-/tmp}/review-index.XXXXXX")
+  export GIT_INDEX_FILE
+  trap 'rm -f -- "$GIT_INDEX_FILE"' EXIT
+  git -C "$repo" read-tree HEAD
+  git -C "$repo" add -A
+fi
+
+# Resolve/validate deleted plans via sdd-workspace before range guards, even
+# when an explicit OUTFILE is passed (#2630).
+dir=""
+if [ "$plan" != "-" ] && [ ! -f "$plan" ]; then
+  dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
+fi
+
+git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
+git -C "$repo" rev-parse --verify --quiet "${tip}^{commit}" >/dev/null || { echo "bad HEAD: $head" >&2; exit 2; }
+
+# Range guards (exit 3): a wrong-branch HEAD yields a range that is empty or
+# not rooted at BASE; either would silently produce a bogus review package.
+git -C "$repo" merge-base --is-ancestor "$base" "$tip" || { echo "HEAD is not a descendant of BASE: ${base}..${head}" >&2; exit 3; }
+if [ -n "$name" ]; then
+  ! git -C "$repo" diff --quiet "${changes[@]}" || { echo "no change on disk since ${base}" >&2; exit 3; }
+else
+  [ "$(git -C "$repo" rev-list --count "${base}..${head}")" -gt 0 ] || { echo "empty commit range: ${base}..${head}" >&2; exit 3; }
+fi
+
+if [ $# -eq 4 ]; then
+  out=$4
+else
+  if [ "$plan" = "-" ]; then
+    sdd="$repo/.superpowers/sdd"
+    dir="$sdd/no-plan"
+    mkdir -p "$dir"
+    [ -e "$sdd/.gitignore" ] || printf '*\n' > "$sdd/.gitignore"
+  else
+    dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
+  fi
+  out="$dir/review-$(git -C "$repo" rev-parse --short "$base")..${name:-$(git -C "$repo" rev-parse --short "$head")}.diff"
+fi
+
+{
+  echo "# Review package: ${base}..${head}"
+  echo
+  echo "## Commits"
+  git -C "$repo" log --format=medium "${base}..${tip}"
+  echo
+  if [ -n "$name" ]; then
+    echo "## Not committed (git status)"
+    env -u GIT_INDEX_FILE git -C "$repo" status --porcelain -uall
+    echo
+  fi
+  echo "## Files changed"
+  git -C "$repo" diff --stat "${changes[@]}"
+  echo
+  echo "## Diff"
+  git -C "$repo" diff -U10 "${changes[@]}"
+} > "$out"
+
+commits=$(git -C "$repo" rev-list --count "${base}..${tip}")
+echo "wrote ${out}: ${commits} commit(s), $(wc -c < "$out" | tr -d ' ') bytes"
+echo "after you dispatch the reviewer, send one line of text with no tool call: that ends your turn, and the review starts the next one."
