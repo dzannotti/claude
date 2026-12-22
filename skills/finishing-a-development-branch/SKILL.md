@@ -68,17 +68,18 @@ If it prints anything, the worktree cannot be cleaned up until your human
 partner decides what happens to those files (see Step 6). Tests and the
 chosen integration can still go ahead. In a normal repo, name the listed files before the menu: a merge or a push leaves them out.
 
-Superpowers' own plan workspaces and persisted brainstorm sessions ignore
-themselves, so `git status` omits them and Step 6's `git worktree remove`
+Superpowers' own plan workspaces, persisted brainstorm sessions, and the
+specs and plans in `docs/superpowers/` ignore themselves, so `git status` omits them and Step 6's `git worktree remove`
 deletes them without refusing. From the top of the worktree, check for
 surviving directories there too:
 
 ```bash
-find .superpowers/sdd .superpowers/brainstorm -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true
+find .superpowers/sdd .superpowers/brainstorm docs/superpowers -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true
 ```
 
 Each printed directory (an unfinished or sibling plan workspace, or a
-persisted `--project-dir` brainstorm session) counts alongside the
+persisted `--project-dir` brainstorm session, or a `docs/superpowers/` folder
+of specs or plans) counts alongside the
 `git status` listing above and stops cleanup until your human partner
 decides (see Step 6).
 
@@ -254,8 +255,8 @@ Act only on the choice they pick. No answer means (d), leave the
 worktree. Never pick (c), delete, for them, and never describe deleted
 files as recoverable.
 
-Directories under `.superpowers/` are local scratch and mockups, not
-branch commits — move them into `<main repo root>`, delete them, or leave
+Directories under `.superpowers/` and `docs/superpowers/` are local scratch,
+mockups, specs and plans, not branch commits — move them into `<main repo root>`, delete them, or leave
 the worktree as it is; never commit or force-add (`git add -f`) them.
 Once both Step 2 checks print nothing, remove the worktree.
 

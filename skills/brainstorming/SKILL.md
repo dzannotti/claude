@@ -290,12 +290,11 @@ or two each and goes straight to your human partner, without the
 builder check.
 
 **Where it goes:** in a software repo, load the `using-git-worktrees`
-skill before you write the doc. The doc is the first commit on the branch
-for this work, never a commit on main or master. Write it in the work
-directory that skill gives you, as
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, and commit it by path
-so nothing else already staged goes in with it:
-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
+skill before you write the doc. Write it in the work directory that skill
+gives you, as `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. The
+doc is local: never commit it. Before the first write, make the folder
+ignore itself:
+`mkdir -p "<work dir>/docs/superpowers/specs" && { [ -e "<work dir>/docs/superpowers/.gitignore" ] || printf '*\n' > "<work dir>/docs/superpowers/.gitignore"; }`.
 Outside a software repo, pick a sensible place and say where. Your human partner's
 preferences override both.
 

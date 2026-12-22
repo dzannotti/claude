@@ -69,7 +69,8 @@ Your own uncommitted changes, such as a new spec or plan, move to the new branch
 
 ### 1b. Git Worktree
 
-Leave the changes you found exactly as they are. Do not commit, stash, move or restore them. The worktree starts at HEAD, so no uncommitted file is in it. If your own spec or plan is uncommitted, copy it into the worktree and commit it there.
+Leave the changes you found exactly as they are. Do not commit, stash, move or restore them. The worktree starts at HEAD, so no uncommitted file is in it. If your own spec or plan is in `docs/superpowers/`, copy that folder, its
+`.gitignore` included, to the same path in the worktree. Never commit it.
 
 #### Directory Selection
 

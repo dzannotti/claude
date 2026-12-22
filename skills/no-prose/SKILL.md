@@ -1,13 +1,16 @@
 ---
 name: no-prose
-description: "Use when adding or changing CLAUDE.md, skills, agent prompts or architecture docs, or when agent instructions grow."
+description: "Use before a code review, when adding or changing CLAUDE.md, skills, agent prompts or architecture docs, or when agent instructions grow."
 ---
 
 # No prose
 
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that changes what an agent does.
 
-Scope defaults to the repository root, or to the directories and files the caller names. Files under `docs/superpowers/` are out of scope: the executor and the reviewers read them.
+Scope defaults to the repository root, or to the directories and files the caller names. Files under `docs/superpowers/` are out of scope: the executor and the reviewers read them. They are
+local and never committed. If `git ls-files docs/superpowers` prints a path, run
+`git rm -r --cached --quiet docs/superpowers` (the files stay on disk), then make the folder ignore
+itself with a `docs/superpowers/.gitignore` that holds `*`. Report each path you removed.
 
 ## 1. Inventory and classify
 

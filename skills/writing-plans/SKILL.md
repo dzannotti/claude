@@ -13,7 +13,9 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Branch first:** The plan goes on the branch for this work, next to the spec, never on main or master. Run `git branch --show-current` before you write it. If it prints `main` or `master`, load the `using-git-worktrees` skill and make the branch now.
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`. The
+plan is local: never commit it. Before the first write, make the folder
+ignore itself: `mkdir -p "<work dir>/docs/superpowers/plans" && { [ -e "<work dir>/docs/superpowers/.gitignore" ] || printf '*\n' > "<work dir>/docs/superpowers/.gitignore"; }`.
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -217,7 +219,7 @@ The approved design was the only approval gate. Do not ask for a review of
 the plan, and do not ask which method to use. After saving and
 self-reviewing the plan:
 
-1. Commit the plan by path: `git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
+1. Leave the plan uncommitted: `docs/superpowers/` ignores itself.
 2. Read the request again. If your human partner asked only for a design or a plan, or said not to write code yet, their limit wins over this skill: give the plan path, name the method you would use, and stop. Load no execution skill and skip the steps below. If not, continue.
 3. Pick the method. If your human partner already named one, use it. Otherwise:
    - **Subagent-driven** (default) - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
