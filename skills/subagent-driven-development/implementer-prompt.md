@@ -25,6 +25,8 @@ subagent:
 
     Tests that failed before this work: [BASELINE_FAILURES]
 
+    Principles that bind this work: [PRINCIPLES]
+
     Write your full report to: [REPORT_FILE]
 ```
 
@@ -35,11 +37,16 @@ subagent:
 - `[BASELINE_FAILURES]` — the names from the ledger's `Baseline:` line, or "none"
 - `[REPORT_FILE]` — REQUIRED: `…/task-N-report.md`, beside the brief (see below
   for a dispatch with no brief)
+- `[PRINCIPLES]` — REQUIRED: principle skill ids. For a task, copy the
+  brief's **Principles** field. For a fix wave or a rework from review, pick
+  them for the findings. A finding that removes a concept always adds
+  `principle-subtract-before-you-add` and
+  `principle-migrate-callers-then-delete-legacy-apis`. Never "none".
 
 **Fix wave after the final review, a failed closing check, or changes from the
 cleanup pass:** use the same template. Replace the brief line with "Your
 requirements are these findings:" and the complete list, name the plan path as
-background, and name the principle skill ids that bind the fixes. The report
+background, and fill `[PRINCIPLES]` for the fixes. The report
 file is `final-fix-report.md`, `closing-fix-report.md` or `cleanup-report.md`
 in the plan's workspace.
 

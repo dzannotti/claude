@@ -245,6 +245,14 @@ Only what they said goes in as theirs. Anything you filled in goes in
 as your proposal, with your reason. End each chunk by asking what's wrong
 or missing.
 
+Load `principle-keep-the-users-vocabulary` before the first chunk. When
+a chunk describes types or data structures, load
+`principle-foundational-thinking` and `principle-model-the-domain`
+before you write it, and describe the structure as a table: one row per
+noun they used, with their words quoted and your model of it beside them.
+A row where your model renames or reshapes their noun is a change: mark
+it **CHANGED**, give your reason, and ask about that row by itself.
+
 Before you send a chunk, check it: does it describe something they'll
 look at, like a page, a screen, a schedule, or a printout? If so, put a
 text sketch next to the description. If the look itself is theirs to
@@ -322,7 +330,9 @@ round of questions the check produces.
 
 <HARD-GATE>
 Nothing gets built until your human partner approves the design: the
-short one for a small change, the full one for a project. Only a tweak
+short one for a small change, the full one for a project. Approval is an
+explicit yes. A hedged reply ("yeah kinda", "sort of", "I guess") is
+not approval: name the parts it leaves open and ask about those. Only a tweak
 goes another way (see The Tweak Exit).
 Building includes writing product code, scaffolding, installing
 dependencies, creating projects, and invoking an implementation skill.
@@ -350,6 +360,7 @@ needs no approval. If they asked only for a design, stop after the doc.
 | "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
 | "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
 | "I should explain the process first" | Ask your question. The process shows itself. |
+| "They said 'yeah kinda', close enough" | Hedged is not yes. Ask about the part they hedged on. |
 | "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved, unless your message held the short design itself. |
 | "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 

@@ -21,6 +21,14 @@ function wordRe(body: string): RegExp {
 }
 
 const GIT_COMMIT = wordRe("git(?:\\s+-\\S+)*\\s+commit");
+const GIT_HISTORY_REWRITE = new RegExp(
+  COMMAND_WORD +
+    String.raw`git(?:\s+-C\s+\S+|\s+-\S+)*\s+` +
+    String.raw`(?:reset\b[^|;&\n]*?(?:--(?:soft|hard|mixed|keep|merge)\b|\s(?:HEAD|@)[~^])` +
+    String.raw`|rebase\b[^|;&\n]*?(?:\s-i\b|--interactive\b|--autosquash\b)` +
+    String.raw`|commit\b[^|;&\n]*?--amend\b` +
+    String.raw`|push\b[^|;&\n]*?(?:\s-f\b|--force(?:-with-lease|-if-includes)?\b|\s\+\S))`,
+);
 
 const ATTRIBUTION = [
   /\bco[-\s]?author\w*[-\s]by\s*:/i,
@@ -125,6 +133,14 @@ const RULES: { name: string; test: Rule }[] = [
     test: (cmd) => {
       if (!wordRe("cd").test(cmd.outside) || !wordRe("git").test(cmd.outside)) return undefined;
       return `BLOCKED: do not chain \`cd <path>\` and git. Bash cwd persists across Bash tool calls, so the cd silently misroutes every later git command in this session. Use an explicit repo instead: \`git -C /abs/path <subcommand>\`. This keeps the target repo explicit and leaves cwd untouched.`;
+    },
+  },
+  {
+    name: "history-rewrite",
+    test: (cmd) => {
+      const match = cmd.outside.match(GIT_HISTORY_REWRITE);
+      if (!match) return undefined;
+      return `BLOCKED: \`${match[0].trim()}\` rewrites git history. Make a new commit instead. If your human partner asked for this rewrite, ask them to run it themselves with \`! <command>\`.`;
     },
   },
 ];

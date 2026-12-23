@@ -47,7 +47,7 @@ SOFTWARE.
 ## pstack
 
 Source: https://github.com/cursor/plugins/tree/main/pstack, v0.15.51, commit 21fd23b. Modified.
-Covers `skills/principle-*`, `skills/ketchup`, `skills/no-comments`, `skills/no-prose`, `skills/unslop` and `agents/comment-sicko.md`.
+Covers `skills/principle-*` (except `principle-keep-the-users-vocabulary`, which is ours), `skills/ketchup`, `skills/no-comments`, `skills/no-prose`, `skills/unslop` and `agents/comment-sicko.md`.
 
 ```text
 MIT License

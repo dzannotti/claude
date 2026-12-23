@@ -27,6 +27,36 @@ describe("bash-guard hook", () => {
   test("blocks attribution trailers in commit messages", () => {
     expect(bash(`git commit -m "fix" -m "Co-Authored-By: Claude <noreply@anthropic.com>"`).code).toBe(2);
   });
+
+  test.each([
+    "git -C /repo reset --soft 0b70aeb",
+    "git reset --hard",
+    "git reset HEAD~3",
+    "git -C /repo rebase -i main",
+    "git rebase --autosquash main",
+    "git commit --amend --no-edit",
+    "git push --force origin feat",
+    "git push -f",
+    "git push --force-with-lease",
+    "git push origin +feat",
+    "git log -1 && git reset --soft HEAD~2",
+  ])("blocks history rewrite: %s", (command) => {
+    const result = bash(command);
+    expect(result.code).toBe(2);
+    expect(result.stderr).toContain("rewrites git history");
+  });
+
+  test.each([
+    "git reset",
+    "git reset -q",
+    "git -C /repo reset -- src/a.ts",
+    "git rebase main",
+    "git push origin feat",
+    "git push -u origin feat",
+    `git commit -m "do not --amend or push --force"`,
+  ])("allows non-rewriting git: %s", (command) => {
+    expect(bash(command).code).toBe(0);
+  });
 });
 
 describe("tmp-guard hook", () => {

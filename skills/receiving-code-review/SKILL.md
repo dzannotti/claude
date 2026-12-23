@@ -37,7 +37,25 @@ WHEN receiving code review feedback:
 - Push back with technical reasoning if wrong
 - Just start working (actions > words)
 
+## Every Review Round
+
+Load this skill again at the start of every review round, also the second
+and later rounds on the same PR. Load `principle-keep-the-users-vocabulary`
+before you restate a comment from your human partner.
+
+**Removal comments.** "No X", "drop X" and "we don't want X" remove X:
+its type, its name, its file and every reference to it. Renaming X,
+reshaping it or folding it into another type keeps X, and that does not
+comply. Load `principle-subtract-before-you-add` for the removal. Before
+you re-propose, search the diff for X's name and its old shape, and put
+the search and its empty result in the thread reply.
+
 ## Handling Unclear Feedback
+
+An item is unclear only when two readings of the reviewer's own words
+lead to different code. If their words already say what to remove, keep
+or return, the item is clear: implement it, and state your reading in the
+thread reply. Never ask a question whose answer is in the comment.
 
 ```
 IF an item is unclear AND a wrong reading is costly

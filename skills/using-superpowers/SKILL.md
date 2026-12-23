@@ -37,6 +37,7 @@ Most tasks need several skills, at different steps. One skill at the start is no
 When a line matches what you are doing, load that skill before you decide. Say which choice it changed.
 
 **Design**
+- Restating or building what your human partner described in their own words: `principle-keep-the-users-vocabulary`
 - A requirement does not fit the current design: `principle-redesign-from-first-principles`. It fits: `principle-laziness-protocol`, the smallest change.
 - No precedent for the interaction or architecture: `principle-exhaust-the-design-space`
 - Scope or UX tradeoff: `principle-experience-first`
