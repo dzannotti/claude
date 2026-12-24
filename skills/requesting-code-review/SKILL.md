@@ -57,6 +57,7 @@ Call `Agent` with `subagent_type: "code-reviewer"`, filling the template at [cod
 - Note Minor issues for later
 - Push back if reviewer is wrong (with reasoning)
 - When the review is closed, delete `.superpowers/sdd/no-plan/` in the work directory
+- On the build path in using-superpowers, when the review is closed, load **finishing-a-development-branch** next. The work is done only when it is committed and the pull request step has run.
 
 ## Common Rationalizations
 

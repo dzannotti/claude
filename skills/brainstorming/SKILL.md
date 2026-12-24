@@ -133,9 +133,14 @@ brainstorming:
   their approval of the approach and the design, not an order to code:
   your next action is the short design doc, as you stated it. Do not ask
   for approval again: load writing-plans. If they tell you instead
-  to skip the questions or just build it, this skill is done: state any
-  significant how-it-gets-made choice (platform, language, medium) in
-  one plain line, then do what they asked through the normal workflow.
+  to skip the questions or just build it, skip the questions and the
+  design doc: state any significant how-it-gets-made choice (platform,
+  language, medium) in one plain line. If they named an existing spec or
+  plan and said the design changed since, first send one playback of the
+  changes: load `principle-keep-the-users-vocabulary`, then a table with
+  each part the spec names, its shape in the spec and its shape in the
+  code now, rows that differ marked **CHANGED**, and keep going without
+  waiting. Then follow the build path in using-superpowers, every step.
 
 That's the whole message.
 
@@ -339,7 +344,8 @@ dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
 
 Three exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
+and the gate goes with it, but the build path in using-superpowers still
+applies. A spike they said yes to may be built; it
 stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate. If the session is unattended (a
 headless or scheduled run, where nobody can answer) or they told you not

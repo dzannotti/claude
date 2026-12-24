@@ -189,7 +189,7 @@ Different skill types need different test approaches:
 
 ### Discipline-Enforcing Skills (rules/requirements)
 
-**Examples:** TDD, verification-before-completion, designing-before-coding
+**Examples:** test-driven-development, verification-before-completion, brainstorming
 
 **Test with:**
 - Academic questions: Do they understand the rules?
@@ -201,7 +201,7 @@ Different skill types need different test approaches:
 
 ### Technique Skills (how-to guides)
 
-**Examples:** condition-based-waiting, root-cause-tracing, defensive-programming
+**Examples:** condition-based-waiting, root-cause-tracing
 
 **Test with:**
 - Application scenarios: Can they apply the technique correctly?
@@ -212,7 +212,7 @@ Different skill types need different test approaches:
 
 ### Pattern Skills (mental models)
 
-**Examples:** reducing-complexity, information-hiding concepts
+**Examples:** principle-laziness-protocol, principle-model-the-domain
 
 **Test with:**
 - Recognition scenarios: Do they recognize when pattern applies?

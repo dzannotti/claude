@@ -12,8 +12,8 @@ Leave older code, older comments and every test from the ledger's `Baseline:` li
 3. Load **no-prose**, also when you see no agent-facing prose in the scope. It finds the agent-facing
    files itself, and it removes any `docs/superpowers/` file from the index.
 4. Run the type check, the lint and the full test suite. If the pass changed code and there is a plan,
-   run its `## Prove It Works` commands again. Commit only inside a plan, for
-   finishing-a-development-branch or opening-a-pull-request, or if your human partner asked for a commit or a pull request: the cleaned files by path,
+   run its `## Prove It Works` commands again. Commit only inside a plan, on the build path in
+   using-superpowers, for finishing-a-development-branch or opening-a-pull-request, or if your human partner asked for a commit or a pull request: the cleaned files by path,
    as their own commit, with `cleanup pass` in the subject. In every other case leave the edits in the
    working tree, and do not touch the index.
 5. Write the result line in the ledger, or in your message when there is no ledger. A pass without this

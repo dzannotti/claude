@@ -45,4 +45,4 @@ Each push to a branch with an open PR makes the labels and the comment out of da
 
 ## Never
 
-Merge, force-push, close a PR or delete a remote branch without an explicit order from your human partner for that action. Report a PR ready while CI is pending or failing.
+Merge, force-push, close a PR or delete a remote branch without an explicit order from your human partner for that action. Add, change or remove a git remote: a checkout without a GitHub remote is not a GitHub repo, so skip the pull request and say why. Report a PR ready while CI is pending or failing.

@@ -124,31 +124,11 @@ The **work directory** is `<project-root>` for a branch in place, and the new pa
 
 A new worktree always needs setup. For a branch in place, run it only when dependencies are missing.
 
-Auto-detect and run appropriate setup in the work directory:
-
-```bash
-# Node.js
-if [ -f package.json ]; then npm install; fi
-
-# Rust
-if [ -f Cargo.toml ]; then cargo build; fi
-
-# Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; then poetry install; fi
-
-# Go
-if [ -f go.mod ]; then go mod download; fi
-```
+Install dependencies in the work directory with the package manager its lockfile names (`bun.lock` → `bun install`, `pnpm-lock.yaml` → `pnpm install`, `Cargo.lock` → `cargo fetch`, and so on).
 
 ## Step 3: Record the Baseline
 
-Run the project's tests in the work directory before the first change:
-
-```bash
-# Use project-appropriate command
-npm test / cargo test / pytest / go test ./...
-```
+Run the project's tests in the work directory before the first change.
 
 **If tests fail:** Record the name of each failing test, in the ledger when there is one and in the report below. Then continue, without a question. Later checks compare against this list. If the suite does not start at all, fix the setup first.
 

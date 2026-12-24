@@ -25,6 +25,13 @@ Announce "Using [skill] to [purpose]" only in the response that makes the `Skill
 Most tasks need several skills, at different steps. One skill at the start is not enough. Process skills come first: they set the approach. Write the steps as todos, each with the skill it needs, and load that skill when you start the step.
 
 - New behavior (a feature, a command, an option), small or large → **brainstorming** first. "Go ahead" approves the design, not code: write the design doc, then load **writing-plans**.
+- Building anything, with or without a plan, "just build it" included → the **build path**, every step in order:
+  1. **using-git-worktrees**: a branch before the first edit.
+  2. Before the first edit that adds or changes a type, interface or event shape: load `principle-foundational-thinking` and `principle-model-the-domain`, and say which choice they changed. Their core, binding even unloaded: name the core types before logic, and encode the domain in data (closed unions, maps keyed by the domain value) instead of conditionals and optional fields.
+  3. **test-driven-development** for every behavior change.
+  4. **requesting-code-review**: its cleanup pass, then the review.
+  5. **finishing-a-development-branch**: commit, then the pull request.
+  Load **writing-plans** before step 2 after an approved brainstorming design, or when the work splits into several separable tasks. Building from an existing spec that the code has since moved away from: first play the differences back as brainstorming's CHANGED table, with `principle-keep-the-users-vocabulary`. "Just build it" skips brainstorming's questions, never a step of this path.
 - "Fix this bug" → **systematic-debugging** first. Its checklist names the other skills. Two or more unrelated failures → **dispatching-parallel-agents** in the same response.
 - No new behavior (rename, refactor, config, copy), or a request that names the function and its exact new result → before the first edit, load the matching `principle-` skills from the list below, at least `principle-laziness-protocol`, and **test-driven-development** if behavior changes. Then todos: failing test, edit, load **deslop** and clean the diff, full suite. Commit such a change only when your human partner asked for it.
 - "Prove it", "did this fix it", or a measured claim → **verify-this**.

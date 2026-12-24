@@ -36,7 +36,7 @@ Write the result line of that pass, or `Cleanup pass: already done in <sha or le
 
 ## Step 1: Verify Tests
 
-Run the project's type check, lint and full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
+Run the project's type check, lint and full test suite.
 
 **If tests fail**, report the failures and stop — the menu comes after a green suite:
 
