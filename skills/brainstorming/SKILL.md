@@ -133,14 +133,16 @@ brainstorming:
   their approval of the approach and the design, not an order to code:
   your next action is the short design doc, as you stated it. Do not ask
   for approval again: load writing-plans. If they tell you instead
-  to skip the questions or just build it, skip the questions and the
-  design doc: state any significant how-it-gets-made choice (platform,
-  language, medium) in one plain line. If they named an existing spec or
-  plan and said the design changed since, first send one playback of the
-  changes: load `principle-keep-the-users-vocabulary`, then a table with
-  each part the spec names, its shape in the spec and its shape in the
-  code now, rows that differ marked **CHANGED**, and keep going without
-  waiting. Then follow the build path in using-superpowers, every step.
+  to skip the questions or just build it, the task needs no more input
+  from them: skip the questions and the approval, nothing else. Write the
+  design doc as in an unattended session, with your choices recorded as
+  your calls, and keep going without waiting. If they named an existing
+  spec or plan and said the design changed since, the doc starts with one
+  playback of the changes, also sent to them: load
+  `principle-keep-the-users-vocabulary`, then a table with each part the
+  spec names, its shape in the spec and its shape in the code now, rows
+  that differ marked **CHANGED**. Then load writing-plans, exactly as
+  after an approved design.
 
 That's the whole message.
 
@@ -344,8 +346,8 @@ dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
 
 Three exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it, but the build path in using-superpowers still
-applies. A spike they said yes to may be built; it
+and the gate goes with it, but the design doc (your calls) and
+writing-plans still come next, as in an unattended session. A spike they said yes to may be built; it
 stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate. If the session is unattended (a
 headless or scheduled run, where nobody can answer) or they told you not
