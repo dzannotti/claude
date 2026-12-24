@@ -134,15 +134,8 @@ brainstorming:
   your next action is the short design doc, as you stated it. Do not ask
   for approval again: load writing-plans. If they tell you instead
   to skip the questions or just build it, the task needs no more input
-  from them: skip the questions and the approval, nothing else. Write the
-  design doc as in an unattended session, with your choices recorded as
-  your calls, and keep going without waiting. If they named an existing
-  spec or plan and said the design changed since, the doc starts with one
-  playback of the changes, also sent to them: load
-  `principle-keep-the-users-vocabulary`, then a table with each part the
-  spec names, its shape in the spec and its shape in the code now, rows
-  that differ marked **CHANGED**. Then load writing-plans, exactly as
-  after an approved design.
+  from them: skip the questions and the approval, nothing else, and
+  follow the build path in using-superpowers from its step 2.
 
 That's the whole message.
 
